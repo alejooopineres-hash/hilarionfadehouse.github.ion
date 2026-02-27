@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hilarión Fade House</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  background:#0d0d0d;
+  color:white;
+}
+
+.hero{
+  padding:60px 20px;
+  text-align:center;
+  background:#111;
+  border-bottom:2px solid #e10600;
+}
+
+.hero h1{
+  color:#e10600;
+  font-size:36px;
+}
+
+.hero p{
+  color:#ccc;
+  margin-top:10px;
+}
+
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.section{
+  margin-bottom:50px;
+}
+
+.section h2{
+  text-align:center;
+  color:#e10600;
+  margin-bottom:20px;
+}
+
+.box{
+  background:#1a1a1a;
+  padding:25px;
+  border-radius:20px;
+  border:1px solid #333;
+}
+
+/* INFORMACION EMPRESA */
+.company-info p{
+  margin-bottom:15px;
+  line-height:1.6;
+  color:#ccc;
+}
+
+/* FORMULARIO */
+form{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+input, select{
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  background:#262626;
+  color:white;
+}
+
+.price-display{
+  background:#111;
+  padding:12px;
+  border-radius:10px;
+  text-align:center;
+  font-weight:bold;
+  color:#e10600;
+}
+
+button{
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  background:#e10600;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#ff1a1a;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:#111;
+  color:#777;
+  margin-top:40px;
+  border-top:1px solid #222;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <h1>Hilarión Fade House</h1>
+  <p>Fades modernos • Barba profesional • Estilo urbano</p>
+  <p>📞 302 360 6345</p>
+</div>
+
+<div class="container">
+
+<!-- INFORMACIÓN DE LA EMPRESA -->
+<div class="section">
+  <h2>Sobre Nuestra Barbería</h2>
+  <div class="box company-info">
+    <p>
+      Hilarión Fade House es una barbería especializada en cortes modernos,
+      fades profesionales y perfilado de barba. Nuestro compromiso es brindar
+      estilo, confianza y una experiencia premium a cada cliente.
+    </p>
+    <p>
+      Contamos con atención personalizada y más de 5 años de experiencia en el
+      sector. Trabajamos con responsabilidad, puntualidad y técnicas actuales
+      en tendencias urbanas.
+    </p>
+    <p>
+      🕒 Horario: Lunes a Sábado de 6:00 AM a 8:00 PM <br>
+      ❌ Domingos cerrado <br>
+      📍 Atención por orden de llegada o con cita previa <br>
+      💈 Ambiente profesional y cómodo
+    </p>
+  </div>
+</div>
+
+<!-- SISTEMA DE CITAS -->
+<div class="section">
+  <h2>Agenda tu Cita</h2>
+  <div class="box">
+
+    <form>
+      <input type="text" id="nombre" placeholder="Nombre del cliente" required>
+
+      <select id="servicio" onchange="actualizarPrecio()">
+        <option value="">Selecciona un servicio</option>
+        <option value="15">Corte Sencillo - $15</option>
+        <option value="20">Corte + Cejas - $20</option>
+        <option value="25">Corte + Barba - $25</option>
+        <option value="30">Corte Premium - $30</option>
+        <option value="12">Barba - $12</option>
+        <option value="8">Cejas - $8</option>
+      </select>
+
+      <div class="price-display" id="precio">
+        Precio: $0
+      </div>
+
+      <input type="date" id="fecha" required>
+      <input type="time" id="hora" required>
+
+      <button type="button" onclick="enviarWhatsApp()">Confirmar Cita</button>
+    </form>
+
+  </div>
+</div>
+
+</div>
+
+<footer>
+© 2026 Hilarión Fade House • Todos los derechos reservados
+</footer>
+
+<script>
+function actualizarPrecio(){
+  var servicio = document.getElementById("servicio");
+  var precio = servicio.value;
+  document.getElementById("precio").innerHTML = "Precio: $" + precio;
+}
+
+function enviarWhatsApp(){
+  var nombre = document.getElementById("nombre").value;
+  var servicioTexto = document.getElementById("servicio").options[document.getElementById("servicio").selectedIndex].text;
+  var precio = document.getElementById("servicio").value;
+  var fecha = document.getElementById("fecha").value;
+  var hora = document.getElementById("hora").value;
+
+  if(nombre === "" || precio === "" || fecha === "" || hora === ""){
+    alert("Por favor completa todos los campos");
+    return;
+  }
+
+  var mensaje = "Nueva cita:%0A" +
+                "Cliente: " + nombre + "%0A" +
+                "Servicio: " + servicioTexto + "%0A" +
+                "Precio: $" + precio + "%0A" +
+                "Fecha: " + fecha + "%0A" +
+                "Hora: " + hora;
+
+  window.open("https://wa.me/573023606345?text=" + mensaje, "_blank");
+}
+</script>
+
+</body>
+        </html>
